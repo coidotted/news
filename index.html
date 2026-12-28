@@ -4604,21 +4604,35 @@
     const quizStarted = sessionStorage.getItem("ca_quiz_started") === "1";
     if (!quizStarted && !answerState) {
       const doneCount = quizTerms.length - list.length;
-      const subText = doneCount > 0
-        ? `남은 시사상식 ${list.length}문제 (전체 ${quizTerms.length}문제)`
-        : `오늘 시사상식 ${quizTerms.length}문제`;
+      const subLine = doneCount > 0
+        ? `남은 문제가 ${list.length}개 있어요.<br>이어서 바로 풀어 보세요!`
+        : `오늘의 시사상식 ${quizTerms.length}문제가<br>준비됐어요!`;
       const btnText = doneCount > 0 ? "이어서 풀기" : "시작하기";
       container.innerHTML = `
-        <div class="quiz-start-wrap">
-          <div class="quiz-start-aura" aria-hidden="true"></div>
-          <div class="quiz-start-card">
-            <p class="quiz-start-eyebrow">TODAY QUIZ</p>
-            <h2 class="quiz-start-title">오늘의 퀴즈를 시작할까요?</h2>
-            <p class="quiz-start-sub">${subText}</p>
-            <button type="button" class="quiz-start-btn" id="startQuizBtn">${btnText}</button>
+        <div class="mode-bar">
+          <div class="mode-pills" role="group" aria-label="퀴즈 방식">
+            <button type="button" class="mode-pill ${quizMode === "mc" ? "active" : ""}" data-m="mc">3지선다</button>
+            <button type="button" class="mode-pill ${quizMode === "short" ? "active" : ""}" data-m="short">단답형</button>
+          </div>
+          <span class="quiz-progress">${doneCount} / ${quizTerms.length}</span>
+        </div>
+        <div class="empty-card" style="text-align:center;padding:28px 18px;background:var(--surface);border:2px solid var(--accent);border-radius:18px;">
+          <p style="margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:0.08em;color:var(--accent);">TODAY QUIZ</p>
+          <p style="margin:0 0 8px;font-size:20px;font-weight:800;color:var(--ink);">오늘의 퀴즈를 시작할까요?</p>
+          <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">${renderStreakDotsHTML(10, false)} · 퀴즈 <strong>${doneCount}/${quizTerms.length}</strong></p>
+          <p style="margin:0 0 18px;font-size:12.5px;color:var(--muted);line-height:1.5;">${subLine}</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn-nav primary" id="startQuizBtn" style="display:inline-flex;padding:0 28px;min-height:44px;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;font-size:13.5px;">${btnText}</button>
           </div>
         </div>
       `;
+      container.querySelectorAll(".mode-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          quizMode = btn.dataset.m;
+          sessionStorage.setItem("ca_qmode", quizMode);
+          render();
+        });
+      });
       const startBtn = container.querySelector("#startQuizBtn");
       if (startBtn) {
         startBtn.addEventListener("click", () => {
