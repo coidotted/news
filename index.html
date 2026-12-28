@@ -5084,7 +5084,7 @@
         <div class="chips">
           <button type="button" class="chip ${nlFilter === "all" ? "active" : ""}" data-nlf="all">전체 · ${NEWSLETTERS.length}</button>
           <button type="button" class="chip ${nlFilter === "뉴닉" ? "active" : ""}" data-nlf="뉴닉">뉴닉 · ${NEWSLETTERS.filter(n => n.source === "뉴닉").length}</button>
-          <button type="button" class="chip ${nlFilter === "점선면" ? "active" : ""}" data-nlf="점선면">경향 점선면 · ${NEWSLETTERS.filter(n => n.source.includes("점선면")).length}</button>
+          <button type="button" class="chip ${nlFilter === "점선면" ? "active" : ""}" data-nlf="점선면">점선면 · ${NEWSLETTERS.filter(n => n.source.includes("점선면")).length}</button>
           <button type="button" class="chip ${nlFilter === "아무튼, 주말" ? "active" : ""}" data-nlf="아무튼, 주말">아무튼, 주말 · ${NEWSLETTERS.filter(n => n.source.includes("아무튼")).length}</button>
         </div>
       </div>
