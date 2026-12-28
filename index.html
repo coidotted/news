@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>뉴스 한 꼬집</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+  html, body { font-synthesis: none; -webkit-font-smoothing: antialiased; }
   :root {
     --bg: #F6F9F7;
     --surface: #FFFFFF;
@@ -4622,7 +4624,7 @@
           <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">${renderStreakDotsHTML(10, false)} · 퀴즈 <strong>${doneCount}/${quizTerms.length}</strong></p>
           <p style="margin:0 0 18px;font-size:12.5px;color:var(--muted);line-height:1.5;">${subLine}</p>
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button type="button" class="btn-nav primary" id="startQuizBtn" style="display:inline-flex;padding:0 28px;min-height:44px;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;font-size:13.5px;">${btnText}</button>
+            <button type="button" class="btn-nav primary" id="startQuizBtn" style="display:inline-flex;flex:0 0 auto;min-width:160px;padding:0 32px;min-height:44px;align-items:center;justify-content:center;white-space:nowrap;font-size:13.5px;">${btnText}</button>
           </div>
         </div>
       `;
