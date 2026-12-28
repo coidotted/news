@@ -713,6 +713,74 @@
     padding: 16px;
   }
   .nl-card.read { border-top-color: var(--green); }
+  .quiz-start-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 12px 44px;
+    overflow: hidden;
+  }
+  .quiz-start-aura {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(0, 212, 100, 0.22) 0%, rgba(0, 212, 100, 0.08) 52%, rgba(0, 212, 100, 0) 76%);
+    pointer-events: none;
+  }
+  .quiz-start-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 340px;
+    background: #FFFFFF;
+    border: 2px solid #111827;
+    border-radius: 24px;
+    padding: 34px 24px 28px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(17, 24, 39, 0.08);
+  }
+  .quiz-start-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 18px;
+    color: #111827;
+  }
+  .quiz-start-title {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+  .quiz-start-sub {
+    margin: 0 0 26px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6B7280;
+  }
+  .quiz-start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 14px;
+    background: #00D464;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .quiz-start-btn:active {
+    transform: scale(0.98);
+    filter: brightness(0.95);
+  }
   .nl-badge-newneek { background: #F4E6E4; color: #8E2822; }
   .nl-badge-khan { background: #E7ECF2; color: #1C2B42; }
   .nl-badge-chosun { background: #E9ECEF; color: #111827; }
@@ -4525,8 +4593,40 @@
         rBtn.addEventListener("click", () => {
           localStorage.setItem("ca_completed_" + todayISO(), "1");
           quizTerms.forEach(t => setStatus(t.id, "unseen", false));
+          sessionStorage.removeItem("ca_quiz_started");
           quizIndex = 0;
           answerState = null;
+          render();
+        });
+      }
+      return;
+    }
+
+    const quizStarted = sessionStorage.getItem("ca_quiz_started") === "1";
+    if (!quizStarted && !answerState) {
+      const doneCount = quizTerms.length - list.length;
+      const subText = doneCount > 0
+        ? `남은 시사상식 ${list.length}문제 (전체 ${quizTerms.length}문제)`
+        : `오늘 시사상식 ${quizTerms.length}문제`;
+      const btnText = doneCount > 0 ? "이어서 풀기" : "시작하기";
+      container.innerHTML = `
+        <div class="quiz-start-wrap">
+          <div class="quiz-start-aura" aria-hidden="true"></div>
+          <div class="quiz-start-card">
+            <svg class="quiz-start-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M9 11a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H24l-5.5 5.5a1 1 0 0 1-1.7-.7V29H13a4 4 0 0 1-4-4V11Z" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M22 12.6l1.7 3.5 3.9.5-2.8 2.7.7 3.9-3.5-1.9-3.5 1.9.7-3.9-2.8-2.7 3.9-.5L22 12.6Z" fill="#111827"/>
+            </svg>
+            <h2 class="quiz-start-title">오늘의 퀴즈를<br>시작할까요?</h2>
+            <p class="quiz-start-sub">${subText}</p>
+            <button type="button" class="quiz-start-btn" id="startQuizBtn">${btnText}</button>
+          </div>
+        </div>
+      `;
+      const startBtn = container.querySelector("#startQuizBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          sessionStorage.setItem("ca_quiz_started", "1");
           render();
         });
       }
