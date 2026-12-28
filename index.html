@@ -191,6 +191,62 @@
     padding: 2px 6px;
     cursor: pointer;
   }
+  .month-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .month-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .month-nav-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .month-nav-btn:active {
+    transform: scale(0.94);
+    background: var(--surface-soft);
+  }
+  .month-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .month-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .month-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .month-legend-dot.am { background: #00A3FF; box-shadow: 0 0 5px rgba(0, 163, 255, 0.55); }
+  .month-legend-dot.pm { background: #FF7A00; box-shadow: 0 0 5px rgba(255, 122, 0, 0.55); }
+  .month-legend-dot.both { background: linear-gradient(135deg, #00A3FF 0%, #FF7A00 100%); box-shadow: -1px -1px 5px rgba(0, 163, 255, 0.55), 1px 1px 5px rgba(255, 122, 0, 0.55); }
   .month-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -222,17 +278,40 @@
     justify-content: center;
     font-variant-numeric: tabular-nums;
   }
-  .month-dot.done {
+  .month-dot.done,
+  .month-dot.done-am {
     background: #00A3FF;
     border-color: #0080FF;
     color: #FFFFFF;
     font-weight: 800;
-    box-shadow: 0 0 8px rgba(0, 163, 255, 0.45);
+    box-shadow: 0 0 8px rgba(0, 163, 255, 0.48);
+  }
+  .month-dot.done-pm {
+    background: #FF7A00;
+    border-color: #E06200;
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: 0 0 8px rgba(255, 122, 0, 0.52);
+  }
+  .month-dot.done-both {
+    background: linear-gradient(135deg, #00A3FF 0%, #FF7A00 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    font-weight: 800;
+    box-shadow: -2px -1px 8px rgba(0, 163, 255, 0.52), 2px 1px 8px rgba(255, 122, 0, 0.52);
   }
   .month-dot.today {
     box-shadow: 0 0 0 2px rgba(0, 163, 255, 0.35), 0 0 10px rgba(0, 163, 255, 0.45);
     border-color: #0095FF;
     font-weight: 800;
+  }
+  .month-dot.today.done-pm {
+    box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.35), 0 0 10px rgba(255, 122, 0, 0.5);
+    border-color: #FF7A00;
+  }
+  .month-dot.today.done-both {
+    box-shadow: -2px -1px 9px rgba(0, 163, 255, 0.6), 2px 1px 9px rgba(255, 122, 0, 0.6);
+    border-color: transparent;
   }
   .month-dot.today:not(.done) {
     color: #0088FF;
@@ -258,10 +337,21 @@
     display: inline-block;
     flex-shrink: 0;
   }
-  .streak-dot.done {
+  .streak-dot.done,
+  .streak-dot.done-am {
     background: #00A3FF;
     border-color: #0080FF;
     box-shadow: 0 0 6px rgba(0, 163, 255, 0.55);
+  }
+  .streak-dot.done-pm {
+    background: #FF7A00;
+    border-color: #E06200;
+    box-shadow: 0 0 6px rgba(255, 122, 0, 0.58);
+  }
+  .streak-dot.done-both {
+    background: linear-gradient(135deg, #00A3FF 0%, #FF7A00 100%);
+    border-color: transparent;
+    box-shadow: -1.5px -1px 6px rgba(0, 163, 255, 0.6), 1.5px 1px 6px rgba(255, 122, 0, 0.6);
   }
   .streak-dot.today {
     box-shadow: 0 0 0 2px rgba(0, 163, 255, 0.32), 0 0 8px rgba(0, 163, 255, 0.55);
@@ -3724,15 +3814,29 @@
       return { label: String(d.getDate()), weekday: label, iso: dateISO(d), isToday: dateISO(d) === todayISO() };
     });
   }
+  function getDayStatus(iso) {
+    let am = localStorage.getItem("ca_done_am_" + iso) === "1";
+    let pm = localStorage.getItem("ca_done_pm_" + iso) === "1";
+    if (!am && !pm && localStorage.getItem("ca_done_" + iso) === "1") {
+      am = true;
+    }
+    if (!am && !pm) {
+      const streak = getStreak();
+      const lastDate = localStorage.getItem("ca_streak_date") || "";
+      if (streak && lastDate) {
+        const last = new Date(lastDate + "T00:00:00");
+        const target = new Date(iso + "T00:00:00");
+        const diffDays = Math.round((last - target) / 86400000);
+        if (diffDays >= 0 && diffDays < streak) am = true;
+      }
+    }
+    if (am && pm) return "both";
+    if (pm) return "pm";
+    if (am) return "am";
+    return "none";
+  }
   function isDayDone(iso) {
-    if (localStorage.getItem("ca_done_" + iso) === "1") return true;
-    const streak = getStreak();
-    const lastDate = localStorage.getItem("ca_streak_date") || "";
-    if (!streak || !lastDate) return false;
-    const last = new Date(lastDate + "T00:00:00");
-    const target = new Date(iso + "T00:00:00");
-    const diffDays = Math.round((last - target) / 86400000);
-    return diffDays >= 0 && diffDays < streak;
+    return getDayStatus(iso) !== "none";
   }
   function getWeeklyDoneCount() {
     return getWeekDates().filter(d => isDayDone(d.iso)).length;
@@ -3740,8 +3844,9 @@
   function renderStreakDotsHTML(dotSize, showLabels = false) {
     const sizeStyle = dotSize ? `style="width:${dotSize}px;height:${dotSize}px;"` : "";
     const dots = getWeekDates().map(d => {
-      const done = isDayDone(d.iso);
-      const cls = `streak-dot${done ? " done" : ""}${d.isToday ? " today" : ""}`;
+      const st = getDayStatus(d.iso);
+      const stCls = st === "both" ? " done done-both" : st === "pm" ? " done done-pm" : st === "am" ? " done done-am" : "";
+      const cls = `streak-dot${stCls}${d.isToday ? " today" : ""}`;
       if (showLabels) {
         return `<span class="streak-dot-wrap"><span class="${cls}" ${sizeStyle}></span><span class="streak-day${d.isToday ? " today" : ""}">${d.label}</span></span>`;
       }
@@ -3751,6 +3856,12 @@
   }
   function bumpStreak() {
     const t = todayISO();
+    const hour = new Date().getHours();
+    if (hour >= 18) {
+      localStorage.setItem("ca_done_pm_" + t, "1");
+    } else {
+      localStorage.setItem("ca_done_am_" + t, "1");
+    }
     localStorage.setItem("ca_done_" + t, "1");
     if (localStorage.getItem("ca_streak_date") === t) return;
     const y = new Date();
@@ -4289,12 +4400,14 @@
     });
   }
 
+  let viewMonthOffset = 0;
   function renderMonthPanel() {
     const panel = document.getElementById("monthPanel");
     if (!panel) return;
     const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    const target = new Date(now.getFullYear(), now.getMonth() + viewMonthOffset, 1);
+    const year = target.getFullYear();
+    const month = target.getMonth();
     const todayStr = todayISO();
     const firstDay = new Date(year, month, 1);
     const startOffset = (firstDay.getDay() + 6) % 7; // Mon=0..Sun=6
@@ -4306,21 +4419,41 @@
     }
     for (let d = 1; d <= daysInMonth; d++) {
       const iso = dateISO(new Date(year, month, d));
-      const done = isDayDone(iso);
+      const st = getDayStatus(iso);
+      const stCls = st === "both" ? " done done-both" : st === "pm" ? " done done-pm" : st === "am" ? " done done-am" : "";
+      const stLabel = st === "both" ? " 아침+저녁 완료" : st === "pm" ? " 저녁 완료" : st === "am" ? " 아침 완료" : "";
       const isToday = iso === todayStr;
-      cells.push(`<div class="month-cell"><span class="month-dot${done ? " done" : ""}${isToday ? " today" : ""}" aria-label="${month + 1}월 ${d}일${done ? " 완료" : ""}">${d}</span></div>`);
+      cells.push(`<div class="month-cell"><span class="month-dot${stCls}${isToday ? " today" : ""}" aria-label="${month + 1}월 ${d}일${stLabel}">${d}</span></div>`);
     }
     panel.innerHTML = `
       <div class="month-panel-head">
-        <span class="month-panel-title">${year}년 ${month + 1}월</span>
+        <div class="month-nav">
+          <button type="button" class="month-nav-btn" id="monthPrevBtn" aria-label="이전 달">‹</button>
+          <span class="month-panel-title">${year}년 ${month + 1}월</span>
+          <button type="button" class="month-nav-btn" id="monthNextBtn" aria-label="다음 달">›</button>
+        </div>
         <button type="button" class="month-panel-close" id="monthPanelClose">닫기</button>
       </div>
       <div class="month-grid">${cells.join("")}</div>
+      <div class="month-legend">
+        <span class="month-legend-item"><span class="month-legend-dot am"></span>아침</span>
+        <span class="month-legend-item"><span class="month-legend-dot pm"></span>저녁</span>
+        <span class="month-legend-item"><span class="month-legend-dot both"></span>둘 다</span>
+      </div>
     `;
+    const prevBtn = panel.querySelector("#monthPrevBtn");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => { viewMonthOffset -= 1; renderMonthPanel(); });
+    }
+    const nextBtn = panel.querySelector("#monthNextBtn");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => { viewMonthOffset += 1; renderMonthPanel(); });
+    }
     const closeBtn = panel.querySelector("#monthPanelClose");
     if (closeBtn) {
       closeBtn.addEventListener("click", () => {
         panel.hidden = true;
+        viewMonthOffset = 0;
         const btn = document.getElementById("streakPill");
         if (btn) btn.setAttribute("aria-expanded", "false");
       });
