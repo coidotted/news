@@ -244,9 +244,9 @@
     border-radius: 999px;
     display: inline-block;
   }
-  .month-legend-dot.am { background: #00A3FF; box-shadow: 0 0 5px rgba(0, 163, 255, 0.55); }
-  .month-legend-dot.pm { background: #FF7A00; box-shadow: 0 0 5px rgba(255, 122, 0, 0.55); }
-  .month-legend-dot.both { background: linear-gradient(135deg, #00A3FF 0%, #FF7A00 100%); box-shadow: -1px -1px 5px rgba(0, 163, 255, 0.55), 1px 1px 5px rgba(255, 122, 0, 0.55); }
+  .month-legend-dot.am { background: #00B2FF; box-shadow: 0 0 5px rgba(0, 178, 255, 0.65); }
+  .month-legend-dot.pm { background: #FF5E00; box-shadow: 0 0 5px rgba(255, 94, 0, 0.68); }
+  .month-legend-dot.both { background: linear-gradient(135deg, #00B2FF 0%, #00B2FF 36%, #FF5E00 64%, #FF5E00 100%); box-shadow: -1px -1px 5px rgba(0, 178, 255, 0.65), 1px 1px 5px rgba(255, 94, 0, 0.68); }
   .month-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -280,37 +280,37 @@
   }
   .month-dot.done,
   .month-dot.done-am {
-    background: #00A3FF;
-    border-color: #0080FF;
+    background: #00B2FF;
+    border-color: #0088FF;
     color: #FFFFFF;
     font-weight: 800;
-    box-shadow: 0 0 8px rgba(0, 163, 255, 0.48);
+    box-shadow: 0 0 9px rgba(0, 178, 255, 0.6);
   }
   .month-dot.done-pm {
-    background: #FF7A00;
-    border-color: #E06200;
+    background: #FF5E00;
+    border-color: #D94E00;
     color: #FFFFFF;
     font-weight: 800;
-    box-shadow: 0 0 8px rgba(255, 122, 0, 0.52);
+    box-shadow: 0 0 9px rgba(255, 94, 0, 0.62);
   }
   .month-dot.done-both {
-    background: linear-gradient(135deg, #00A3FF 0%, #FF7A00 100%);
+    background: linear-gradient(135deg, #00B2FF 0%, #00B2FF 36%, #FF5E00 64%, #FF5E00 100%);
     border-color: transparent;
     color: #FFFFFF;
     font-weight: 800;
-    box-shadow: -2px -1px 8px rgba(0, 163, 255, 0.52), 2px 1px 8px rgba(255, 122, 0, 0.52);
+    box-shadow: -2px -1px 9px rgba(0, 178, 255, 0.65), 2px 1px 9px rgba(255, 94, 0, 0.65);
   }
   .month-dot.today {
-    box-shadow: 0 0 0 2px rgba(0, 163, 255, 0.35), 0 0 10px rgba(0, 163, 255, 0.45);
-    border-color: #0095FF;
+    box-shadow: 0 0 0 2px rgba(0, 178, 255, 0.4), 0 0 11px rgba(0, 178, 255, 0.55);
+    border-color: #009EFF;
     font-weight: 800;
   }
   .month-dot.today.done-pm {
-    box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.35), 0 0 10px rgba(255, 122, 0, 0.5);
-    border-color: #FF7A00;
+    box-shadow: 0 0 0 2px rgba(255, 94, 0, 0.4), 0 0 11px rgba(255, 94, 0, 0.6);
+    border-color: #FF5E00;
   }
   .month-dot.today.done-both {
-    box-shadow: -2px -1px 9px rgba(0, 163, 255, 0.6), 2px 1px 9px rgba(255, 122, 0, 0.6);
+    box-shadow: -2px -1px 10px rgba(0, 178, 255, 0.7), 2px 1px 10px rgba(255, 94, 0, 0.7);
     border-color: transparent;
   }
   .month-dot.today:not(.done) {
@@ -339,19 +339,19 @@
   }
   .streak-dot.done,
   .streak-dot.done-am {
-    background: #00A3FF;
-    border-color: #0080FF;
-    box-shadow: 0 0 6px rgba(0, 163, 255, 0.55);
+    background: #00B2FF;
+    border-color: #0088FF;
+    box-shadow: 0 0 7px rgba(0, 178, 255, 0.68);
   }
   .streak-dot.done-pm {
-    background: #FF7A00;
-    border-color: #E06200;
-    box-shadow: 0 0 6px rgba(255, 122, 0, 0.58);
+    background: #FF5E00;
+    border-color: #D94E00;
+    box-shadow: 0 0 7px rgba(255, 94, 0, 0.7);
   }
   .streak-dot.done-both {
-    background: linear-gradient(135deg, #00A3FF 0%, #FF7A00 100%);
+    background: linear-gradient(135deg, #00B2FF 0%, #00B2FF 36%, #FF5E00 64%, #FF5E00 100%);
     border-color: transparent;
-    box-shadow: -1.5px -1px 6px rgba(0, 163, 255, 0.6), 1.5px 1px 6px rgba(255, 122, 0, 0.6);
+    box-shadow: -1.5px -1px 7px rgba(0, 178, 255, 0.72), 1.5px 1px 7px rgba(255, 94, 0, 0.72);
   }
   .streak-dot.today {
     box-shadow: 0 0 0 2px rgba(0, 163, 255, 0.32), 0 0 8px rgba(0, 163, 255, 0.55);
