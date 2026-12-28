@@ -5039,7 +5039,7 @@
                   ${s.body.split("\n\n").map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("")}
                 `).join("")}
               </div>
-              <div class="nl-note">${n.note}</div>
+              ${n.note ? `<div class="nl-note">${n.note}</div>` : ""}
               <div class="news-foot">
                 <button type="button" class="mini-btn ${read ? "active-known" : ""}" data-nlid="${n.id}">${read ? "✓ 읽음" : "읽음 체크"}</button>
               </div>
