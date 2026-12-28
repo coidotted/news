@@ -4607,8 +4607,8 @@
     if (!quizStarted && !answerState) {
       const doneCount = quizTerms.length - list.length;
       const subLine = doneCount > 0
-        ? `남은 문제가 ${list.length}개 있어요.<br>이어서 바로 풀어 보세요!`
-        : `오늘의 시사상식 ${quizTerms.length}문제가<br>준비됐어요!`;
+        ? `남은 문제 ${list.length}개, 이어서 바로 풀어 보세요!`
+        : `오늘의 시사상식 ${quizTerms.length}문제가 준비됐어요!`;
       const btnText = doneCount > 0 ? "이어서 풀기" : "시작하기";
       container.innerHTML = `
         <div class="mode-bar">
