@@ -3677,14 +3677,16 @@
   };
   const norm = s => (s || "").toLowerCase().replace(/[\s()'"`·.,\-]/g, "");
 
-  // Deterministic per-card option shuffle
+  // True random Fisher-Yates shuffle cached per session/run so options don't jump during feedback
+  const shuffledOptionsCache = new Map();
   function getShuffledOptions(item) {
-    const seed = item.id.charCodeAt(1) || 1;
+    if (shuffledOptionsCache.has(item.id)) return shuffledOptionsCache.get(item.id);
     const arr = item.options.slice();
     for (let i = arr.length - 1; i > 0; i--) {
-      const j = (seed * (i + 3) + i) % (i + 1);
+      const j = Math.floor(Math.random() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
+    shuffledOptionsCache.set(item.id, arr);
     return arr;
   }
 
@@ -4594,6 +4596,7 @@
         rBtn.addEventListener("click", () => {
           localStorage.setItem("ca_completed_" + todayISO(), "1");
           quizTerms.forEach(t => setStatus(t.id, "unseen", false));
+          shuffledOptionsCache.clear();
           sessionStorage.removeItem("ca_quiz_started");
           quizIndex = 0;
           answerState = null;
