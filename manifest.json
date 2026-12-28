@@ -1,0 +1,26 @@
+{
+  "name": "뉴스 한 꼬집",
+  "short_name": "뉴스 한 꼬집",
+  "description": "매일 아침 6개지 1면, 5개지 사설, 시사상식 퀴즈까지 한 꼬집",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F9F7",
+  "theme_color": "#F6F9F7",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
