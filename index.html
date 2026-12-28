@@ -1178,6 +1178,30 @@
 
 <script>
 (function() {
+  function makeSafeStorage(getter) {
+    const mem = new Map();
+    const resolve = () => { try { return getter(); } catch (e) { return null; } };
+    return {
+      getItem(k) {
+        const s = resolve();
+        if (s) { try { return s.getItem(k); } catch (e) {} }
+        return mem.has(k) ? mem.get(k) : null;
+      },
+      setItem(k, v) {
+        const str = String(v);
+        const s = resolve();
+        if (s) { try { s.setItem(k, str); return; } catch (e) {} }
+        mem.set(k, str);
+      },
+      removeItem(k) {
+        const s = resolve();
+        if (s) { try { s.removeItem(k); return; } catch (e) {} }
+        mem.delete(k);
+      }
+    };
+  }
+  const localStorage = makeSafeStorage(() => window.localStorage);
+  const sessionStorage = makeSafeStorage(() => window.sessionStorage);
   const TERMS = [
     {
       id: "t1",
