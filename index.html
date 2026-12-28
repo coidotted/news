@@ -3960,7 +3960,7 @@
   const EDITORIALS_BY_PAPER = [
     {
       paper: "조선일보",
-      note: "12/28 지면 A35 확인 사설 3편 (개별 기사 URL 미노출 → 사설 섹션 연결)",
+      note: "",
       items: [
         { date: "12/28", title: "[사설] 영하 20도 광장의 외침, 귀 닫은 대통령의 공허한 딴청", point: "대학생·청소년 집회 등 민심 반발에도 ‘위임 권한’만 강조하는 대통령의 소통 부재 비판.", url: "https://www.chosun.com/opinion/editorial/" },
         { date: "12/28", title: "[사설] 궁지 몰린 민주당, 탄핵 심판에 음모론까지 끌어들였다", point: "조희대 대법원장 탄핵 심판을 둘러싼 여당의 무리한 공세와 근거 없는 의혹 제기 비판.", url: "https://www.chosun.com/opinion/editorial/" },
@@ -3978,7 +3978,7 @@
     },
     {
       paper: "경향신문",
-      note: "12/28 당일 사설 3편 (개별 기사 URL 미노출 → 사설 섹션 연결)",
+      note: "",
       items: [
         { date: "12/28", title: "[사설] 소비자 우롱하는 친환경 캠페인, 실효성 있는 감시 체계 마련해야", point: "대형마트 플라스틱 감축 목표가 실적 파악조차 못 한 ‘그린워싱’임을 지적하며 감시 체계 강화 촉구.", url: "https://www.khan.co.kr/opinion/editorial/articles" },
         { date: "12/28", title: "[사설] 새해 반도체 빼곤 경기 빨간불, 비상한 대응으로 헤쳐나가길", point: "2027년 1월 제조업 PSI·수출전망 하락과 미·중 갈등 재점화 속에 정부·산업계 비상 대응 주문.", url: "https://www.khan.co.kr/opinion/editorial/articles" },
@@ -5178,7 +5178,6 @@
             <span class="ed-paper-name">${p.paper}</span>
             <span class="pill-date">${p.items.length}편</span>
           </div>
-          ${p.note ? `<div class="ed-item-meta">${p.note}</div>` : ""}
           ${p.items.map(it => `
             <div class="ed-item">
               <div class="ed-item-meta">${it.date}</div>
