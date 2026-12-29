@@ -1075,6 +1075,38 @@
     .seg-tab { font-size: 12px !important; padding: 10px 2px !important; }
   }
 
+
+  /* Floating Refresh Button (Safari Home Screen) */
+  .fab-refresh {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 90;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2.5px solid #00D464;
+    background: #0F172A;
+    color: #00D464;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
+    transition: transform 0.14s ease, opacity 0.14s ease;
+    padding: 0;
+  }
+  .fab-refresh:active {
+    transform: scale(0.92);
+  }
+  .fab-refresh.spinning svg {
+    animation: fabSpin 0.65s linear infinite;
+  }
+  @keyframes fabSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
 </style>
 </head>
 <body>
@@ -5622,6 +5654,29 @@
 
   render();
 })();
+
+  const fabRefreshBtn = document.getElementById("fabRefreshBtn");
+  if (fabRefreshBtn) {
+    fabRefreshBtn.addEventListener("click", () => {
+      fabRefreshBtn.classList.add("spinning");
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("v", String(Date.now()));
+        window.location.replace(u.toString());
+      } catch (e) {
+        window.location.reload();
+      }
+    });
+  }
+
 </script>
+
+<button type="button" class="fab-refresh" id="fabRefreshBtn" aria-label="최신 글 새로고침" title="최신 글 새로고침">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+    <polyline points="21 3 21 9 15 9"/>
+  </svg>
+</button>
+
 </body>
 </html>
