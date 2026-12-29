@@ -1397,6 +1397,13 @@
   <p class="footer-hint">by 코이</p>
 </div>
 
+<button type="button" class="fab-refresh" id="fabRefreshBtn" aria-label="최신 글 새로고침" title="최신 글 새로고침">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+    <polyline points="21 3 21 9 15 9"/>
+  </svg>
+</button>
+
 <script>
 (function() {
   function makeSafeStorage(getter) {
@@ -5658,25 +5665,23 @@
   const fabRefreshBtn = document.getElementById("fabRefreshBtn");
   if (fabRefreshBtn) {
     fabRefreshBtn.addEventListener("click", () => {
+      if (fabRefreshBtn.classList.contains("spinning")) return;
       fabRefreshBtn.classList.add("spinning");
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set("v", String(Date.now()));
-        window.location.replace(u.toString());
-      } catch (e) {
-        window.location.reload();
-      }
+      setTimeout(() => {
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("v", String(Date.now()));
+          window.location.replace(u.toString());
+        } catch (e) {
+          window.location.reload();
+        }
+      }, 220);
     });
   }
 
 </script>
 
-<button type="button" class="fab-refresh" id="fabRefreshBtn" aria-label="최신 글 새로고침" title="최신 글 새로고침">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
-    <polyline points="21 3 21 9 15 9"/>
-  </svg>
-</button>
+
 
 </body>
 </html>
