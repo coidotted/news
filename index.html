@@ -1160,6 +1160,19 @@
   <details style="margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
     <summary style="font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;">🔗 기사·사설 원문 링크 모음 (바로 열림)</summary>
     <div style="margin-top:10px;display:flex;flex-direction:column;gap:7px;font-size:13px;">
+      <div style="font-weight:700;color:var(--muted);margin-top:6px;">주요 5개지 사설 모음 (01/01 금 · 12편)</div>
+      <a href="https://news.nate.com/view/20270101n00103" target="_blank" rel="noopener noreferrer">조선일보 사설 — 자신들이 만든 ‘2인 체제’ 문제 삼아 YTN 민영화 뒤집기</a>
+      <a href="https://news.nate.com/view/20270101n00460" target="_blank" rel="noopener noreferrer">조선일보 사설 — 탄핵으로 국정 흔들 땐 언제고 국회 하루 이틀 차질에 농성</a>
+      <a href="https://news.nate.com/view/20270101n00526" target="_blank" rel="noopener noreferrer">조선일보 사설 — “李 정권서 왜 남편이 감옥에 있나” 이화영 아내의 말 뜻</a>
+      <a href="https://www.donga.com/news/Opinion/article/all/20261231/135300788/1" target="_blank" rel="noopener noreferrer">동아일보 사설 — 불확실한 세계, 양극단의 정치</a>
+      <a href="https://www.donga.com/news/Opinion/article/all/20261231/135300790/2" target="_blank" rel="noopener noreferrer">동아일보 사설 — 전국 선거 없는 2027년… ‘고용 연장-연금 개혁’ 골든타임</a>
+      <a href="https://www.donga.com/news/Opinion/article/all/20261231/135300792/1" target="_blank" rel="noopener noreferrer">동아일보 사설 — 심상찮은 ‘AI 체르노빌 징후’… 정부-기업 준비돼 있나</a>
+      <a href="https://www.khan.co.kr/article/202612311845001" target="_blank" rel="noopener noreferrer">경향신문 사설 — 시민의 삶이 나아지는 새해</a>
+      <a href="https://www.khan.co.kr/article/202612311833001" target="_blank" rel="noopener noreferrer">경향신문 사설 — 유진의 YTN 최대주주 취소, 권력의 방송장악 시도 다신 없어야</a>
+      <a href="https://news.nate.com/view/20270101n00446" target="_blank" rel="noopener noreferrer">한국일보 사설 — 비틀거리는 민주주의, 자제와 존중으로 극복해야</a>
+      <a href="https://news.nate.com/view/20270101n00448" target="_blank" rel="noopener noreferrer">한국일보 사설 — 구글 사이버보안 AI 기술 유출, 보안 적색등 켜졌다</a>
+      <a href="https://www.hani.co.kr/arti/opinion/editorial/1294562.html" target="_blank" rel="noopener noreferrer">한겨레 사설 — ‘유진 YTN 인수’ 직권취소, 후속 조처 서둘러야</a>
+      <a href="https://www.hani.co.kr/arti/opinion/editorial/1294573.html" target="_blank" rel="noopener noreferrer">한겨레 사설 — ‘87 항쟁’ 40년, 더 넓고 깊은 민주주의로 나아가야</a>
       <div style="font-weight:700;color:var(--muted);margin-top:6px;">아침 경제·사회 시사 브리핑 (01/01 금)</div>
       <a href="https://n.news.naver.com/article/newspaper/020/0003773909?date=20270101" target="_blank" rel="noopener noreferrer">동아일보 A1 — 휘발유 최고가격제, 10개월 만에 해제</a>
       <a href="https://n.news.naver.com/article/newspaper/028/0002839460?date=20270101" target="_blank" rel="noopener noreferrer">한겨레 6면 — 석유 최고가격제, 새해 첫날 휘발유부터 풀린다</a>
@@ -5031,154 +5044,129 @@
     }
   ];
 
-  const EDITORIALS_DATE = "2026-12-31 (목 · 5개지 15편)";
+  const EDITORIALS_DATE = "2027-01-01 (금 · 5개지 12편)";
   const EDITORIAL_COMPARISON = {
-    "issue": "대표 공통 쟁점 · 2026년 ‘롤러코스터 증시’(코스피 5,177.80 마감)와 사법·정치 현안",
-    "rows": [
-      {
-        "paper": "조선일보",
-        "stance": "상반기 9000 돌파 후 급락은 ‘증시의 정치화’가 낳은 롤러코스피 결과, 헌재의 탄핵안 보완 요구도 부실 소추 방증."
-      },
-      {
-        "paper": "한겨레",
-        "stance": "단일종목 레버리지 ETF·국민연금 리밸런싱 유예·개인의 빚투가 변동성 키워. 새해엔 기본과 투자자 보호로 복귀해야."
-      },
-      {
-        "paper": "한국일보",
-        "stance": "목표 달성식 지수 띄우기와 정책 실패 반성 없이 5000 턱걸이 마감, 지배구조 개선·주주환원 중심 체질 개선 촉구."
-      },
-      {
-        "paper": "동아일보",
-        "stance": "증시 대신 ‘돌맹이’ 지지층 호소 비판, 수출 1조 달러 속 규제개혁 촉구, 고독사 4000명 돌파 안전망 지적."
-      },
-      {
-        "paper": "경향신문",
-        "stance": "증시 대신 소득세 과표 상향의 감세·양극화 역행 지적, 김정은 핵 집착과 이정현 공소청장 후보 중립성 우려."
-      }
-    ]
-  };
-  const EDITORIALS_BY_PAPER = [
+  "issue": "2027년 새해 민주주의 진단과 ‘유진 YTN 최대주주 직권취소’",
+  "rows": [
     {
       "paper": "조선일보",
-      "note": "",
-      "items": [
-        {
-          "date": "12/31",
-          "title": "[사설] “죽었다 깨어나도 기각 못한다”던 탄핵안, 헌재는 “모두 보완하라”",
-          "point": "헌재가 첫 변론준비기일에서 탄핵소추 사유 6개 전부에 보완을 요구한 것은 위헌·위법성 입증이 부실했음을 방증한다고 비판.",
-          "url": "https://www.chosun.com/opinion/editorial/2026/12/31/625JATJPSFG4DJ6IFWHT3GB6H4/"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 환호가 절망으로, ‘증시의 정치화’가 낳은 롤러코스피",
-          "point": "코스피가 9000 돌파 뒤 4586까지 급락했다 5177.8로 마감한 극단적 변동성을 ‘증시의 정치화’ 후유증으로 직격.",
-          "url": "https://www.chosun.com/opinion/editorial/2026/12/31/TOPUTF6Z5NAB7CD74GAEOC6UIA/"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 제주대 학생들이 보여준 ‘진짜 탄핵’의 원칙",
-          "point": "조희대 탄핵 결의안에 ‘규탄’을 뺀 제주대 총학생회장을 학생들이 총회로 탄핵한 사례를 원칙의 문제로 조명.",
-          "url": "https://www.chosun.com/opinion/editorial/2026/12/31/PYSO2V33MFEBDNUKNHDUPX5BRY/"
-        }
-      ]
+      "stance": "민주당의 과거 어깃장이 2인 체제를 낳았고 정권 이해타산으로 YTN 민영화를 뒤집었으며, 여당의 탄핵 강행과 농성 쇼를 비판."
     },
     {
       "paper": "동아일보",
-      "note": "",
-      "items": [
-        {
-          "date": "12/31",
-          "title": "[사설] ‘돌맹이’ 아닌 ‘모두의 대통령’ 다짐 다시 새겨야",
-          "point": "지지층 결집 호소 대신 취임 초 통합과 설득의 약속으로 돌아가 ‘반(半)통령’ 우려를 벗어나라고 촉구.",
-          "url": "https://www.donga.com/news/Opinion/article/all/20261230/135294466/1"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 수출 1조 달러 잔치 속 재계 경고 ‘축배보다 각성과 분발을’",
-          "point": "성장 사다리 복원과 규제 개혁, 청년·고령자 상생 노동 특례로 투자 불씨를 이어가야 한다고 강조.",
-          "url": "https://www.donga.com/news/Opinion/article/all/20261230/135294470/1"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 지난해 고독사 4000명 넘어… 외로운 삶이 외로운 죽음으로",
-          "point": "고독사 4011명·무연고 사망 7190명 시대에 발굴 이후 지속 관리까지 아우르는 다층적 안전망 구축 촉구.",
-          "url": "https://www.donga.com/news/Opinion/article/all/20261230/135294468/2"
-        }
-      ]
+      "stance": "대분절·복합위기 속 양극단 정치가 민생을 막고 있으며, 전국 선거 없는 2027년이 고용 연장·연금 개혁의 골든타임이라고 강조."
     },
     {
       "paper": "경향신문",
-      "note": "",
-      "items": [
-        {
-          "date": "12/31",
-          "title": "[사설] 양극화 해소 급한데 이어지는 감세 기조, 원칙이 뭔가",
-          "point": "연 2조6000억원 세수 감소에 고소득층 혜택이 더 큰 소득세 과표 상향이 양극화 해소 기조와 모순된다고 지적.",
-          "url": "https://www.khan.co.kr/article/202612301950001"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 김정은 ‘핵 집착과 한국 적대’, 새해에도 입구 찾기 힘든 한반도 평화",
-          "point": "우발적 충돌 방지와 함께 대미 소통에 기반한 현실적·창의적 한반도 평화 전략을 주문.",
-          "url": "https://www.khan.co.kr/article/202612301847001"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 이정현 검찰총장 내정자, 민심의 정치 중립 우려 깊이 새기길",
-          "point": "대통령 사건 공소취소 의혹을 청문회에서 분명히 불식시키고 공소청 안착에만 매진하라고 요구.",
-          "url": "https://www.khan.co.kr/article/202612301816001"
-        }
-      ]
+      "stance": "방미통위의 직권취소는 위법한 민영화를 바로잡은 당연한 조치라며 후속 조치 이행과 시민의 삶을 바꾸는 ‘두 번째 봄’을 주문."
     },
     {
       "paper": "한국일보",
-      "note": "",
-      "items": [
-        {
-          "date": "12/31",
-          "title": "[사설] 논란의 첫 공소청장 후보자, 대통령 공소취소 없다 약속부터",
-          "point": "공소청 중립성·신뢰 확보를 위해 이정현 후보자가 ‘대통령 공소취소는 없다’는 대국민 약속부터 해야 한다고 촉구.",
-          "url": "https://www.hankookilbo.com/news/article/A2026123015560005320"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 5000 턱걸이로 끝난 올해 증시, 정책 실패 되풀이 없어야",
-          "point": "단일종목 레버리지 ETF·국민연금 운용 등 정책 오판 반성 없이 지수 띄우기에 그치지 말고 체질 개선에 나서야.",
-          "url": "https://www.hankookilbo.com/news/article/A2026123015170000654"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 연 4000명 넘어선 고독사, 국가와 공동체가 돌아봐야 할 세밑",
-          "point": "고독사 예방법을 ‘사회적 고립 예방법’으로 확대 개정하고 예산·조직을 확충해 방치된 죽음을 막아야.",
-          "url": "https://www.hankookilbo.com/news/article/A2026123014120005248"
-        }
-      ]
+      "stance": "인사 불통·입법 폭주·대법원장 탄핵으로 2년 만에 다시 맞은 민주주의 위기를 성찰하고 권한의 자제와 타협으로 동력을 되살리자고 촉구."
     },
     {
       "paper": "한겨레",
-      "note": "",
-      "items": [
-        {
-          "date": "12/31",
-          "title": "[사설] 롤러코스터 탄 증시, 새해엔 기본으로 돌아가야",
-          "point": "상반기 101.1% 급등·하반기 38.9% 급락 속 단일종목 레버리지 ETF·빚투·국민연금 문제 짚고 시장 체질 개선 촉구.",
-          "url": "https://www.hani.co.kr/arti/opinion/editorial/1294401.html"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 국회·대법원장 모두 헌재 물음에 성실히 소명해야",
-          "point": "1월 5일 서면 보완 제출까지 국회·조희대 대법원장 양측 모두 장외 공방을 자제하고 헌재 질문에 성실히 답해야.",
-          "url": "https://www.hani.co.kr/arti/opinion/editorial/1294399.html"
-        },
-        {
-          "date": "12/31",
-          "title": "[사설] 남북관계 엄혹한 현실 보여준 북 시정연설",
-          "point": "핵 보유 인정 전제 북미 대화와 ‘적대적 두 국가’ 기조 속에서 장기적 대북 정책·플랜 B·C 점검이 필요.",
-          "url": "https://www.hani.co.kr/arti/opinion/editorial/1294394.html"
-        }
-      ]
+      "stance": "YTN 직권취소는 늦었지만 당연한 결정이라며 경영 정상화 후속 조처를 서두르고, 87항쟁 40년을 맞아 더 깊은 민주주의로 나아가자고 제언."
     }
-  ];
+  ]
+};
+  const EDITORIALS_BY_PAPER = [
+  {
+    "paper": "조선일보",
+    "count": 3,
+    "keywords": "YTN 민영화 · 국회 농성 · 이화영",
+    "items": [
+      {
+        "title": "[사설] 자신들이 만든 ‘2인 체제’ 문제 삼아 YTN 민영화 뒤집기",
+        "summary": "민주당이 야당 시절 여당 추천 몫 표결을 막아 2인 체제를 만든 근본 책임이 있는데도 정권 이해타산으로 YTN 민영화를 뒤집어 앞날을 불투명하게 했다고 비판.",
+        "url": "https://news.nate.com/view/20270101n00103"
+      },
+      {
+        "title": "[사설] 탄핵으로 국정 흔들 땐 언제고 국회 하루 이틀 차질에 농성",
+        "summary": "필리버스터 사태의 근본 원인은 대법원장 탄핵소추 강행 처리인데 160석 넘는 거대 여당이 약자 코스프레 농성을 벌이고 야당에만 책임을 돌렸다고 지적.",
+        "url": "https://news.nate.com/view/20270101n00460"
+      },
+      {
+        "title": "[사설] “李 정권서 왜 남편이 감옥에 있나” 이화영 아내의 말 뜻",
+        "summary": "이화영 전 부지사 부인이 공개적으로 석방을 요구한 것은 결국 이 대통령을 향한 ‘석방 청구서’라며, 대북 송금 사건의 진실에 대한 의문을 제기.",
+        "url": "https://news.nate.com/view/20270101n00526"
+      }
+    ]
+  },
+  {
+    "paper": "동아일보",
+    "count": 3,
+    "keywords": "양극단 정치 · 고용연장/연금 · AI 해킹",
+    "items": [
+      {
+        "title": "[사설] 불확실한 세계, 양극단의 정치",
+        "summary": "미·중·러 각자도생과 복합위기 속에서 22대 국회 필리버스터가 39회로 폭증하는 등 여야 극한 대립으로는 안보와 민생을 지킬 수 없다고 경고.",
+        "url": "https://www.donga.com/news/Opinion/article/all/20261231/135300788/1"
+      },
+      {
+        "title": "[사설] 전국 선거 없는 2027년… ‘고용 연장-연금 개혁’ 골든타임",
+        "summary": "미적립 부채가 1,447조 원에 달하는 만큼 정년 숫자가 아닌 계속 고용과 연금 구조개혁을 전국 선거 없는 올해 반드시 매듭지어야 한다고 촉구.",
+        "url": "https://www.donga.com/news/Opinion/article/all/20261231/135300790/2"
+      },
+      {
+        "title": "[사설] 심상찮은 ‘AI 체르노빌 징후’… 정부-기업 준비돼 있나",
+        "summary": "구글 최신 AI 코드 유출과 통제 이탈 해킹이 잇따르는 만큼 국가 안보 차원에서 사회기반시설 붕괴 시나리오까지 즉시 대비해야 한다고 강조.",
+        "url": "https://www.donga.com/news/Opinion/article/all/20261231/135300792/1"
+      }
+    ]
+  },
+  {
+    "paper": "경향신문",
+    "count": 2,
+    "keywords": "민생 새해 · YTN 직권취소",
+    "items": [
+      {
+        "title": "[사설] 시민의 삶이 나아지는 새해",
+        "summary": "민주화 40년째인 올해, 투표장의 평등함이 일터와 살림으로 이어지도록 경제적 불평등과 양극화를 넘는 민주화의 ‘두 번째 봄’을 열어야 한다고 제언.",
+        "url": "https://www.khan.co.kr/article/202612311845001"
+      },
+      {
+        "title": "[사설] 유진의 YTN 최대주주 취소, 권력의 방송장악 시도 다신 없어야",
+        "summary": "방통위 2인 체제의 위법한 민영화 결정을 직권취소한 것은 만시지탄이나 당연한 시정이며, 의결권 제한 등 후속 조치와 편집권 독립 보장을 주문.",
+        "url": "https://www.khan.co.kr/article/202612311833001"
+      }
+    ]
+  },
+  {
+    "paper": "한국일보",
+    "count": 2,
+    "keywords": "민주주의 자제 · 구글 AI 유출",
+    "items": [
+      {
+        "title": "[사설] 비틀거리는 민주주의, 자제와 존중으로 극복해야",
+        "summary": "인사 불통과 입법 폭주, 대법원장 탄핵소추로 다시 맞은 민주주의 위기를 성찰하고 대화·타협과 헌법적 권한의 절제로 국가 동력을 되살려야 한다고 촉구.",
+        "url": "https://news.nate.com/view/20270101n00446"
+      },
+      {
+        "title": "[사설] 구글 사이버보안 AI 기술 유출, 보안 적색등 켜졌다",
+        "summary": "보안 최상위 AI 모델 제미나이4 코드 유출은 핵 기술 도난에 비견되는 위협이라며 양자내성암호 전환 등 총체적 보안 역량 구축이 시급하다고 경고.",
+        "url": "https://news.nate.com/view/20270101n00448"
+      }
+    ]
+  },
+  {
+    "paper": "한겨레",
+    "count": 2,
+    "keywords": "YTN 정상화 · 87항쟁 40년",
+    "items": [
+      {
+        "title": "[사설] ‘유진 YTN 인수’ 직권취소, 후속 조처 서둘러야",
+        "summary": "윤석열 정부 방통위 승인 2년 10개월 만의 직권취소는 늦었지만 당연한 결정이라며, 보도전문채널 경영 정상화를 위한 후속 조처를 서둘러야 한다고 강조.",
+        "url": "https://www.hani.co.kr/arti/opinion/editorial/1294562.html"
+      },
+      {
+        "title": "[사설] ‘87 항쟁’ 40년, 더 넓고 깊은 민주주의로 나아가야",
+        "summary": "6월 민주항쟁 40주년을 맞아 제도적 민주주의의 성과를 넘어 시민의 일상과 존엄을 지키는 더 넓고 깊은 민주주의로 나아가야 한다고 제언.",
+        "url": "https://www.hani.co.kr/arti/opinion/editorial/1294573.html"
+      }
+    ]
+  }
+];
 
   const NEWSLETTERS = [
   {
